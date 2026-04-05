@@ -1,0 +1,4 @@
+# GitHub Linguist: the Next.js app under web/ has far more bytes than contracts/*.sol,
+# so the repo was labeled TypeScript. Mark the frontend tree as vendored so stats
+# match our other Foundry-first repos (Solidity primary).
+web/** linguist-vendored

@@ -13,8 +13,13 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600"],
 });
 
-const baseAppId = process.env.NEXT_PUBLIC_BASE_APP_ID ?? "";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/** Public id from Base.dev — fallback if NEXT_PUBLIC_BASE_APP_ID is missing at build (Base URL verification). */
+const BASE_APP_ID_FALLBACK = "69d21ed224f9e4259fec45e5";
+
+const baseAppId =
+  process.env.NEXT_PUBLIC_BASE_APP_ID?.trim() || BASE_APP_ID_FALLBACK;
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://dear-esther.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,13 +35,6 @@ export const metadata: Metadata = {
     description: "Swipe to walk. Memories on a neon grid. Base.",
     images: ["/thumbnail.jpg"],
   },
-  ...(baseAppId
-    ? {
-        other: {
-          "base:app_id": baseAppId,
-        },
-      }
-    : {}),
 };
 
 export const viewport: Viewport = {
@@ -57,6 +55,9 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <meta name="base:app_id" content={baseAppId} />
+      </head>
       <body className={`${dmSans.className} antialiased`}>
         <Providers initialState={initialState}>{children}</Providers>
       </body>
